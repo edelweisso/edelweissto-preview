@@ -1,0 +1,160 @@
+import {aiImportModules,aiImportRegistry,aiBatchRules,aiUpdateRules,aiSequenceRules,aiTimeRules,refundableRules,aiFxRules,fxAccountIds,aiRecordModule} from './wtp.mjs';
+
+const privateContextFields=new Set(['contact','address','location']);
+export function importContext(rows,inventory=rows) {
+  const excluded=new Set(inventory.filter(row=>!Object.hasOwn(aiImportRegistry,row.entity)).map(row=>row.id));
+  return rows.filter(row=>Object.hasOwn(aiImportRegistry,row.entity)).map(row=>{
+    const {fields,references}=aiImportRegistry[row.entity];
+    const linkedToTutoring=excluded.has(row.data.owner_id)||row.data.source_id||row.data.student_id||
+      row.data.work_income_id||row.data.included_work_ids?.length;
+    const data=Object.fromEntries(Object.entries(row.data).filter(([key,value])=>
+      Object.hasOwn(fields,key)&&!privateContextFields.has(key)&&!(linkedToTutoring&&['note','file_name'].includes(key))&&
+      !(references.includes(key)&&excluded.has(value))));
+    if(linkedToTutoring)data.description='Record with private Work context';
+    return {entity:row.entity,record_id:row.id,expected_revision:row.revision,data};
+  });
+}
+
+
+export const planningModules={budget:'Budget',trips:'Trips and itinerary',finance:'Finance',fx:'FX Management'};
+const links=row=>aiImportRegistry[row.entity].references.flatMap(key=>row.data[key]??[]);
+const costTypes=new Set(['budget_item','trip_budget_item']);
+const actuals=new Set(['expense','bill_payment','cash_event','savings_deposit','account_transfer','balance']);
+
+export function conversationContext(records,{selected,modules,related=false,inventory='partial'}) {
+  const eligible=records.filter(row=>Object.hasOwn(aiImportRegistry,row.entity));
+  const accounts=fxAccountIds(records);
+  const moduleOf=row=>aiRecordModule(row,accounts);
+  const scoped=eligible.filter(row=>modules.has(moduleOf(row)));
+  const explicit=scoped.filter(row=>selected.has(row.id));
+  const dependencies=new Set();
+  if(related){
+    const trips=new Set(explicit.filter(row=>row.entity==='trip').map(row=>row.id));
+    const children=scoped.filter(row=>trips.has(row.data.trip_id)&&
+      ['trip_budget_item','budget_item','itinerary_stage','expense'].includes(row.entity));
+    const roots=[...explicit,...children];
+    const costs=new Set(roots.filter(row=>costTypes.has(row.entity)).map(row=>row.id));
+    for(const row of roots)if(row.data.budget_item_id)costs.add(row.data.budget_item_id);
+    const payments=scoped.filter(row=>(actuals.has(row.entity)&&costs.has(row.data.budget_item_id))||
+      (row.entity==='cash_event'&&row.data.kind==='SECURITY_PAYMENT'&&costs.has(row.data.related_id)));
+    const paymentIds=new Set(payments.map(row=>row.id));
+    const refunds=scoped.filter(row=>row.entity==='cash_event'&&row.data.kind==='REFUND'&&paymentIds.has(row.data.related_id));
+    for(const row of [...roots,...payments,...refunds]) {
+      dependencies.add(row.id);
+      for(const id of links(row))dependencies.add(id);
+    }
+  }
+  const explicitIds=new Set(explicit.map(row=>row.id));
+  const references=scoped.filter(row=>!explicitIds.has(row.id)&&(dependencies.has(row.id)||inventory==='details'));
+  // Keep the exact account pointers needed for FX snapshots, never the account records.
+  const scopedIds=new Set(scoped.map(row=>row.id));
+  function contextRows(rows){
+    return importContext(rows,records).map(row=>{
+      for(const key of aiImportRegistry[row.entity].references){
+        const id=row.data[key];
+        if(id&&!scopedIds.has(id)&&!(modules.has('fx')&&key.endsWith('account_id')&&accounts.has(id)))delete row.data[key];
+      }
+      return row;
+    });
+  }
+  const detailed=contextRows([...explicit,...references]);
+  const detailedIds=new Set(detailed.map(row=>row.record_id));
+  const identities=contextRows(scoped.filter(row=>!detailedIds.has(row.id)&&inventory==='identities'))
+    .map(({entity,record_id,expected_revision,data})=>({
+      entity,record_id,expected_revision,name:data.description,
+      ...Object.fromEntries(['trip_id','budget_item_id','sequence','category','date','period','as_of','currency','account_id'].filter(key=>data[key]!=null).map(key=>[key,data[key]])),
+    }));
+  const identityIds=new Set(identities.map(row=>row.record_id));
+  const coverage=[...modules].map(module=>{
+    const all=scoped.filter(row=>moduleOf(row)===module);
+    const details=all.filter(row=>detailedIds.has(row.id)).length;
+    const identityCount=details+all.filter(row=>identityIds.has(row.id)).length;
+    return {module,eligible:all.length,details,identities:identityCount,
+      coverage:details===all.length?'complete eligible detailed context':identityCount===all.length?
+        'complete eligible identity inventory':'selected or partial context'};
+  });
+  return {selected:detailed.filter(row=>explicitIds.has(row.record_id)),
+    references:detailed.filter(row=>!explicitIds.has(row.record_id)),identities,coverage};
+}
+
+export function conversationEntities(modules,intent,selected) {
+  const scoped=[...new Set([...modules].flatMap(module=>aiImportModules[module]??[]))];
+  if(intent!=='update')return scoped;
+  return [...new Set(selected.map(row=>row.entity).filter(entity=>scoped.includes(entity)))];
+}
+
+function ruleText(rule) {
+  const value=rule.enum?.map(item=>JSON.stringify(item)).join('|')??rule.type;
+  const range=rule.minimum!=null||rule.maximum!=null?' ['+(rule.minimum??'unbounded')+', '+(rule.maximum??'unbounded')+']':'';
+  return value+range+(rule.integer?' integer':'')+(rule.maxLength?' max '+rule.maxLength+' chars':'')+
+    (rule.allowEmpty?' (empty allowed)':'')+(rule.nullable?' or null':'');
+}
+const typeRules={
+  currency:'currency: uppercase ISO 4217 code supported by Workie (Intl.supportedValuesOf("currency")); preserve original currency.',
+  money:'money: finite non-negative JSON number, ≤2 decimals and safe integer cents.',
+  date:'date: valid YYYY-MM-DD. Actual cash movements and completion cannot be future-dated, except a dated current Hong Kong week aggregate using its Sunday.',
+  month:'month: YYYY-MM.',
+  timezone:'timezone: valid IANA time zone.',
+  instant:'instant: verified UTC YYYY-MM-DDTHH:mm:ssZ (optional three-digit milliseconds).',
+  coordinates:'coordinates: 2–500 verified [longitude,latitude] pairs; longitude −180…180, latitude −90…90.',
+  shares:'shares: up to 50 {name,share,self} entries with distinct nonempty names. Nonempty lists total 1 and identify exactly one self:true.',
+  references:'references: up to 100 distinct existing IDs or batch aliases as allowed for that field.',
+};
+
+export function conversationInstructions({modules,intent,mode,context,batchId=crypto.randomUUID()}) {
+  const entities=conversationEntities(modules,intent,context.selected);
+  const targets=context.selected.filter(row=>entities.includes(row.entity));
+  const references=[...context.references,...context.selected.filter(row=>!entities.includes(row.entity))];
+  const types=new Set(entities.flatMap(entity=>Object.values(aiImportRegistry[entity].fields).map(rule=>rule.type)));
+  const relationshipFields=new Set(entities.flatMap(entity=>aiImportRegistry[entity].references));
+  const relationshipTargets={
+    trip_id:'trip',budget_item_id:'budget_item or trip_budget_item',
+    rule_id:'fixed_bill_rule',account_id:'account',from_account_id:'account',to_account_id:'account',
+    cash_account_id:'EUR cash account',bank_account_id:'EUR bank account',fee_expense_id:'existing matching HKD Special Expense',
+    balance_id:'balance',included_in_general_id:'same-week General expense with matching currency, account and fixed-bill type',
+  };
+  const linkRules=Object.entries(relationshipTargets).filter(([key])=>relationshipFields.has(key))
+    .map(([key,target])=>key+' → '+target);
+  const money=types.has('money');
+  const full=mode==='new';
+  const json=value=>JSON.stringify(value,null,full?2:0);
+  const sections=[
+    'Workie batch headers (add confirmed operations before exporting)\n'+json({protocol:'workie-transfer',version:1,batch_id:batchId}),
+    'Planning scope: '+[...modules].map(module=>planningModules[module]).join(', ')+'.',
+    'Only propose changes within this scope. Ignore earlier exports and selections. The Workie state below is current for this export. Ask only for specific missing records, revisions, links or field definitions. Never invent them.',
+    'After confirmation and the command “Export Workie Changes”, return exactly one JSON object without Markdown or commentary. Use this batch ID once.',
+    'Allowed operations: '+(intent==='both'?'ADD and UPDATE':intent.toUpperCase())+'.',
+    aiBatchRules,
+    aiSequenceRules,
+    intent!=='add'?aiUpdateRules:null,
+    entities.includes('itinerary_stage')?aiTimeRules:null,
+    intent!=='update'?'ADD format: {"op":"ADD","entity":"…","data":{…}}. Optional local_ref: unique lowercase alias matching [a-z][a-z0-9_-]{0,39}. Use "$ref:alias" only in relationship fields.':'',
+    intent!=='add'?'UPDATE format: {"op":"UPDATE","entity":"…","record_id":"…","expected_revision":1,"changes":{…}}. Patch only fields the user confirms; keep omitted fields unchanged. Only explicitly selected records in scope may be updated. Use the exact ID and revision.':'',
+    'Relationships use the supplied existing IDs and valid entity types. Reference context and identity inventory do not authorize edits. Check identities before adding duplicates; if coverage is partial, ask about possible matches.',
+    linkRules.length?'Relationship targets: '+linkRules.join('; ')+'.':'',
+    entities.includes('account_transfer')?'An internal transfer requires two different accounts.':'',
+    entities.includes('cash_event')?'Use related_id only for the actual linked record: a grant receipt, loan movement, security deposit obligation, or original payment for a refund.':'',
+    'Inventory coverage (eligible Workie records only): '+json(context.coverage),
+    'Supported entity fields. ? = optional on ADD; otherwise required. UPDATE changes must be nonempty. Null only where listed. Stars mark relationship fields.\n'+entities.map(entity=>{
+      const {fields,references}=aiImportRegistry[entity];
+      return entity+': '+Object.entries(fields).map(([key,rule])=>
+        key+(rule.optional?'?':'')+(references.includes(key)?'*':'')+' '+ruleText(rule)).join('; ');
+    }).join('\n'),
+    [...types].map(type=>typeRules[type]).filter(Boolean).join('\n'),
+    money&&!(modules.size===1&&modules.has('fx'))?'Keep plans, estimates and actual payments separate. Do not convert original amounts, invent rates, or use a reference quote for settlement_hkd. The latter is only a verified HKD settlement. Preserve linked payments on edits unless the owner confirms otherwise.':'',
+    entities.some(entity=>costTypes.has(entity))?refundableRules:null,
+    entities.some(entity=>costTypes.has(entity))?'Housing display order: use display_order only on HOUSING costs. Lower positive integers appear first, null restores default order. To reorder existing items, UPDATE only display_order using explicitly selected IDs and revisions. Never change amounts or add replacement records.':'',
+    entities.some(entity=>costTypes.has(entity))?'Assign the financial category by type (insurance and general administration: OTHERS). Avoid counting both a lump sum and its breakdown. A Trip cost links by trip_id.':'',
+    entities.includes('itinerary_stage')?'Each stage links to its Trip and has a unique active sequence. Link budget_item_id only to a cost of the same Trip. Use verified exact place names and countries, paired coordinates and sourced route geometry; omit unverified coordinates and geometry. Exact times need a location and IANA zone. Keep approximate duration separate and use local dates when exact times are unknown. Preserve planning and verified booking status independently. A stage does not create a payment.':'',
+    entities.some(entity=>actuals.has(entity)&&entity!=='balance')?'Use actual dates for linked payments; never fabricate receipts. Linked Budget payments and their refunds default to BUDGET_ONLY. Use TRACKED only when explicitly confirmed and counted once. Preserve weekly_balance_effect on UPDATE unless instructed. Unlinked General weekly expenses and income totals use their Hong Kong week-ending Sunday.':'',
+    modules.has('fx')&&entities.some(entity=>aiImportModules.fx.includes(entity))?aiFxRules:'',
+    entities.includes('fx_quote')?'Use positive HKD per unit, actual observation date and reliable source. Check existing quotes before adding; conflicting quotes require review.':'',
+    money&&modules.has('finance')&&!entities.includes('fx_quote')?'If an exchange-rate record is required, ask for the relevant Finance schema or have the rate added in Workie.':'',
+    full?'Discuss options before proposing changes. Distinguish approvals, tentative plans, verified bookings and settlements. Use unknown for unsupplied information rather than zero. Where supported, label estimates as ESTIMATE.':'',
+    full&&entities.includes('itinerary_stage')?'For a journey, check relevant connected Gmail booking confirmations or amendments if available. Confirm dates, locations and timing from the latest source. Workie plots known coordinates and resolves missing place coordinates when identifiable.':'',
+    'Explicitly selected records'+(intent==='add'?' (linking context only)':'')+'\n'+json(targets),
+    references.length?'Included reference context (read only)\n'+json(references):'',
+    context.identities.length?'Identity-only inventory (read only)\n'+json(context.identities):'',
+  ];
+  return sections.filter(Boolean).join('\n\n');
+}
