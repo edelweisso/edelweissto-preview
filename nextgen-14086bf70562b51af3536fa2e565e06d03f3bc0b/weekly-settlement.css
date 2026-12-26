@@ -1,0 +1,545 @@
+.ng-weekly {
+  padding: clamp(.83rem,2.25vw,1.55rem);
+  border: 1px solid var(--product-line);
+  border-radius: 24px;
+  background: var(--product-surface);
+  box-shadow: var(--product-shadow);
+  display: grid;
+  gap: .62rem;
+}
+.ng-weekly-formula .ng-week-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.3rem .55rem; }
+.ng-weekly-formula .ng-week-heading p { margin:0; }
+.ng-week-heading .ng-prep-week-nav { gap:0; }
+.ng-prep-week-nav .ng-button { min-width:38px; min-height:38px; }
+.ng-prep-week-nav .ng-button:disabled { opacity:.35; }
+@media(max-width:640px) {
+  .ng-weekly-formula .ng-week-heading { grid-template-columns:minmax(0,1fr); }
+  .ng-prep-week-nav { justify-self:start; }
+}
+@media(pointer:coarse) {
+  .ng-prep-week-nav .ng-button { min-width:44px; min-height:44px; }
+}
+.ng-week-formula-content { display:grid; gap:.62rem; min-width:0; }
+.ng-formula-equation { display:grid; gap:.3rem; min-width:0; padding:.65rem; border-radius:16px; background:var(--product-well); }
+.ng-formula-unit { justify-self:end; margin-inline-end:.48rem; letter-spacing:.08em; }
+.ng-formula-line { display:grid; grid-template-columns:1.25rem minmax(0,1fr); align-items:center; gap:.32rem; }
+.ng-formula-line>b { text-align:center; color:var(--product-muted); }
+.ng-formula-term {
+  display:flex; align-items:center; justify-content:space-between; min-width:0; gap:.45rem; padding:.44rem .52rem;
+  text-align:start; color:var(--product-ink); border-radius:10px;
+}
+.ng-formula-equation>.ng-formula-term { margin-inline-start:1.57rem; }
+.ng-formula-term>span:first-child { display:grid; min-width:0; line-height:1.25; }
+.ng-formula-term>span:last-child { display:flex; align-items:center; justify-content:end; gap:.35rem; min-width:0; text-align:end; }
+.ng-formula-term .ng-money { font:650 clamp(.88rem,4vw,1.39rem)/1.12 var(--ui-font); font-variant-numeric:tabular-nums; }
+.ng-formula-term svg { flex:none; width:.9rem; height:.9rem; }
+.ng-formula-edit { min-height:46px; background:var(--product-surface); border:1px solid var(--product-line); }
+.ng-formula-edit:hover,.ng-formula-edit:focus-visible { border-color:var(--ng-metal); }
+.ng-formula-result .ng-formula-edit { box-shadow:inset 0 0 0 1px var(--product-line); }
+.ng-formula-result .ng-money { font-size:clamp(1.05rem,4.6vw,1.64rem); }
+.ng-formula-records { display:grid; gap:.45rem; margin-block:.7rem; }
+.ng-formula-records>h2 { margin:0; }
+.ng-general-remainder { display:flex; align-items:center; justify-content:space-between; gap:.45rem; padding:.65rem .85rem;
+  border:1px solid var(--product-line); border-radius:14px; background:var(--product-surface); }
+.ng-general-remainder small { display:block; color:var(--product-muted); }
+.ng-home-savings { display:grid; justify-items:start; gap:.15rem; margin:.65rem 0; }
+.ng-home-savings small { color:var(--product-muted); }
+@media(max-width:390px) {
+  .ng-formula-term { padding-inline:.38rem; }
+  .ng-formula-line { grid-template-columns:.8rem minmax(0,1fr); }
+  .ng-formula-equation>.ng-formula-term { margin-inline-start:1.12rem; }
+}
+.ng-week-heading,.ng-week-toolbar,.ng-week-controls,.ng-week-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  flex-wrap: wrap;
+}
+#nextgen-workspace .ng-week-heading h2 {
+  font: 620 clamp(1.85rem,3.2vw,2.8rem)/.98 var(--ng-display);
+  letter-spacing: -.038em;
+  margin: 0;
+}
+.ng-week-toolbar { gap: .36rem; }
+.ng-week-controls {
+  flex-wrap: nowrap;
+  background: var(--product-well);
+  border-radius: 999px;
+  gap: .32rem;
+}
+.ng-week-controls .ng-button { border: 0; border-radius: 999px; min-width: 44px; min-height: 44px; padding: .35rem; background: transparent; }
+.ng-week-controls time { font-size: .78rem; font-weight: 620; white-space: nowrap; }
+.ng-week-flow {
+  display: grid;
+  min-width: 0;
+  gap: .55rem;
+  padding: clamp(.65rem,1.65vw,1.24rem);
+  border-radius: 17px;
+  background: linear-gradient(130deg,color-mix(in srgb,var(--product-well),var(--product-surface) 25%),var(--product-surface));
+  box-shadow: inset 0 0 0 1px var(--product-line);
+}
+.ng-week-balance { min-width: 0; display: grid; gap: .16rem; }
+.ng-week-balance > div { display: flex; align-items: center; gap: .5rem; justify-content: space-between; }
+.ng-week-balance strong { font-size: clamp(1.52rem,4.15vw,3.28rem); line-height: 1; letter-spacing: -.04em; }
+.ng-week-opening strong { font-size: clamp(1.3rem,3.18vw,2.32rem); }
+.ng-week-closing { padding-top: .15rem; }
+.ng-week-state { border-radius: 999px; padding: .1rem .48rem; background: var(--product-well); }
+.ng-week-term { min-width: 0; display: grid; gap: .15rem; align-content: start; }
+.ng-week-balance > div > span,.ng-week-amount-label {
+  font-size: clamp(.7rem,1.5vw,.84rem);
+  font-weight: 650;
+  line-height: 1.22;
+}
+.ng-weekly small,.ng-week-unknown { color: var(--product-muted); }
+.ng-weekly small { font-size: .72rem; line-height: 1.25; }
+.ng-week-unknown { font-size: .74em; }
+.ng-week-track {
+  position: relative;
+  height: clamp(.78rem,1.65vw,1.28rem);
+  border-radius: 999px;
+  background: var(--product-well);
+}
+.ng-week-track::before {
+  position: absolute;
+  inset: -.17rem auto -.17rem 50%;
+  width: 1px;
+  background: var(--product-muted);
+  content: '';
+}
+.ng-week-track i {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 50%;
+  border-radius: 999px;
+  background: linear-gradient(90deg,var(--finance-credit),color-mix(in oklch,var(--finance-credit),var(--product-surface) 16%));
+  transform-origin: left;
+  transform: scaleX(var(--week-positive,0));
+}
+.ng-week-track i[data-side="negative"] {
+  inset: 0 50% 0 auto;
+  background: linear-gradient(270deg,var(--finance-debit),color-mix(in oklch,var(--finance-debit),var(--product-surface) 16%));
+  transform-origin: right;
+  transform: scaleX(var(--week-negative,0));
+}
+.ng-weekly [data-negative="true"] { color: var(--product-financial-negative); }
+.ng-week-equation {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+  align-items: stretch;
+  gap: clamp(.1rem,1vw,.7rem);
+}
+.ng-week-equation > b { align-self: center; color: var(--product-muted); font-size: clamp(.9rem,2vw,1.25rem); }
+.ng-week-term {
+  color: var(--product-ink);
+  background: color-mix(in srgb,var(--product-surface) 78%,transparent);
+  border: 1px solid transparent;
+  border-radius: 13px;
+  padding: clamp(.34rem,1.25vw,.75rem);
+  min-height: 50px;
+  text-align: start;
+  font: inherit;
+}
+button.ng-week-term { cursor:pointer; transition:border-color var(--workie-time-hover),background-color var(--workie-time-hover); }
+button.ng-week-term:hover,button.ng-week-term[aria-expanded="true"] {
+  border-color: var(--product-action);
+  background: var(--product-surface);
+}
+.ng-week-term .ng-money { font-size: clamp(.89rem,3.45vw,1.55rem); }
+@media(max-width: 690px) {
+  .ng-week-term .ng-money[data-size="long"] { font-size: .76rem; }
+  .ng-week-term .ng-money[data-size="wide"] { font-size: .62rem; }
+}
+.ng-week-amount-label { display: flex; gap: .25rem; align-items: center; }
+.ng-week-amount-label svg { width: 12px; height: 12px; }
+.ng-week-other {
+  display: flex;
+  justify-content: space-between;
+  font-size: .77rem;
+  color: var(--product-muted);
+}
+.ng-week-bridge { min-width: 0; }
+.ng-week-bridge > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .3rem .65rem;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 620;
+  font-size: .79rem;
+}
+.ng-week-bridge > summary::-webkit-details-marker { display: none; }
+.ng-week-bridge > summary > span { display: flex; align-items: center; gap: .35rem; }
+.ng-week-bridge > summary svg { width: .94rem; height: .94rem; flex: none; }
+.ng-week-bridge[open] > summary > span > svg { transform: rotate(180deg); }
+.ng-week-bridge-row,.ng-settlement-review dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  align-items: baseline;
+  padding: .35rem 0;
+}
+.ng-week-actions { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: .2rem .7rem; align-items: start; }
+.ng-week-actions > .ng-button { min-width: 44px; min-height: 44px; }
+.ng-week-changed { display: flex; align-items: center; gap: .4rem; color: var(--product-danger); font-size: .78rem; }
+.ng-week-changed svg { flex: none; width: 1rem; height: 1rem; }
+.ng-week-movements { padding: .35rem .65rem; border-inline-start: 2px solid var(--product-line); }
+.ng-week-detail-total { color: var(--product-muted); font-size: .84rem; }
+.ng-observation-head label { font-weight: 650; font-size: clamp(.76rem,1.3vw,.92rem); }
+.ng-week-balance > .ng-observation-entry { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .38rem; }
+#nextgen-workspace .ng-observation-entry input {
+  min-width: 0;
+  min-height: 48px;
+  width: 100%;
+  margin: 0;
+  padding: .18rem .55rem;
+  border: 1px solid var(--product-line);
+  border-radius: 11px;
+  background: var(--product-surface);
+  color: var(--product-ink);
+  font: 680 clamp(1.48rem,4.15vw,3rem)/1.13 var(--workie-figures);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+}
+#nextgen-workspace .ng-observation-entry input::placeholder { color: var(--product-muted); opacity: 1; }
+#nextgen-workspace .ng-observation-entry input:focus-visible { outline: 2px solid var(--product-action); outline-offset: 1px; }
+.ng-observation-save { min-width: 46px; min-height: 46px; height: 100%; }
+.ng-observation-note { color: var(--product-muted); font-size: .72rem; margin: 0; min-height: 1.1em; }
+.ng-week-detail .ng-expense-composer { margin-block: .65rem .35rem; box-shadow: none; }
+.ng-week-history,.ng-week-versions,.ng-student-sessions { padding: 0; margin: .5rem 0; list-style: none; }
+.ng-week-versions { padding-inline-start: 1.7rem; font-size: .83rem; color: var(--v3-muted,var(--ui-muted)); }
+.ng-study-row {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  display: flex;
+  gap: .58rem;
+  align-items: center;
+  text-align: start;
+  padding: .42rem .6rem;
+  border: 0;
+  border-bottom: 1px solid var(--v3-rim,var(--ui-border));
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.ng-study-row:hover,.ng-study-row:focus-visible { background: var(--v3-well,var(--ui-recessed)); }
+.ng-study-row > svg { flex: none; width: 1rem; height: 1rem; }
+.ng-study-row > span:first-of-type { flex: 1; min-width: 0; }
+.ng-study-row small { display: block; color: var(--v3-muted,var(--ui-muted)); }
+.ng-study-row .ng-money { white-space: nowrap; }
+.ng-week-detail { border-top: 1px solid var(--product-line); padding-top: .85rem; scroll-margin-block: 4.25rem; }
+.ng-week-detail-heading h3,.ng-week-detail > h3 { margin: .4rem 0; }
+.ng-week-transactions { list-style: none; padding: 0; margin: .45rem 0 0; }
+.ng-week-transaction {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto auto;
+  align-items: center;
+  gap: .4rem;
+  padding: .27rem 0;
+  border-bottom: 1px solid var(--product-line);
+}
+.ng-week-transaction:last-child { border-bottom: 0; }
+.ng-week-transaction > div:first-child { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.ng-week-row-actions { display: flex; gap: .15rem; }
+.ng-week-support { margin-block: 1rem; grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); }
+.ng-week-support > details { min-width: 0; }
+.ng-settlement-total { display: grid; gap: .18rem; border-radius: 14px; background: var(--v3-well,var(--ui-recessed)); padding: .66rem .8rem; }
+.ng-settlement-total strong { font-size: clamp(1.32rem,4.5vw,2rem); font-variant-numeric: tabular-nums; }
+.ng-settlement-hint { margin-block: .24rem .5rem; }
+.ng-settlement-preview { margin-block: .6rem .2rem; }
+.ng-settlement-review { background: var(--v3-well,var(--ui-recessed)); border-radius: 14px; padding: .55rem .72rem; margin: .18rem 0 .5rem; }
+.ng-settlement-review .ng-caption { margin-top: .22rem; }
+.ng-settlement-review dl { margin: 0; }
+.ng-settlement-review dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ng-settlement-sheet form > .ng-actions {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  padding-block: .45rem;
+  background: var(--ng-sheet,var(--ui-surface));
+}
+.ng-settlement-sheet input:focus-visible {
+  outline: 2px solid var(--product-action);
+  outline-offset: 1px;
+  border-color: transparent;
+  box-shadow: none;
+}
+.ng-timer-fields {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .6rem;
+  align-items: end;
+}
+.ng-timer-fields input,.ng-timer-fields select { min-width: 0; width: 100%; }
+.ng-timer-rate { white-space: nowrap; padding-block: .8rem; font-variant-numeric: tabular-nums; }
+.ng-timer-start { margin-block: .35rem .48rem; border-block: 1px solid var(--product-line); }
+.ng-timer-start[open] { padding-bottom: .35rem; }
+.ng-student-heading,.ng-student-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: .55rem;
+}
+.ng-student-heading h2 { margin-bottom: .24rem; }
+.ng-student-actions { justify-content: start; margin-block: .55rem .7rem; flex-wrap: wrap; }
+.ng-student-facts { margin: .22rem 0 .55rem; padding: .24rem .75rem; border-radius: 12px; background: var(--ui-recessed); }
+.ng-student-facts > div { display: flex; justify-content: space-between; gap: .75rem; padding: .4rem 0; align-items: baseline; }
+.ng-student-facts > div + div { border-top: 1px solid var(--ui-border); }
+.ng-student-facts dt { display: flex; align-items: center; gap: .45rem; }
+.ng-student-facts dt svg { width: .95rem; height: .95rem; flex: none; }
+.ng-student-facts dd { margin: 0; text-align: end; overflow-wrap: anywhere; }
+.ng-student-note { margin-block: .6rem; font-size: .86rem; }
+.ng-financial-menu {
+  box-sizing:border-box; position:fixed; inset:var(--menu-top,0px) auto auto var(--menu-left,0px);
+  width:min(15rem,calc(100vw - 1rem)); max-height:min(60vh,24rem); overflow:auto;
+  margin:0; padding:.3rem; border:1px solid var(--product-line); border-radius:13px;
+  background:var(--product-surface); color:var(--ui-ink,var(--folio-ink));
+  box-shadow:0 10px 28px #16122538;
+}
+#nextgen-workspace .ng-financial-menu>.ng-button {
+  display:flex; width:100%; min-height:40px; height:auto; margin:0; padding:.42rem .65rem;
+  justify-content:flex-start; gap:.58rem; text-align:start; white-space:normal;
+  background:transparent; border:0; border-radius:8px; font:600 .86rem/1.3 var(--ui-font);
+  color:inherit; box-shadow:none;
+}
+#nextgen-workspace .ng-financial-menu>.ng-button.danger { color:var(--product-danger); }
+#nextgen-workspace .ng-financial-menu>.ng-button:is(:hover,:focus-visible) { background:var(--product-well); }
+@media (max-width:600px) {
+  .ng-financial-menu {
+    inset:auto 0 max(.5rem,env(safe-area-inset-bottom)); margin-inline:auto;
+    width:min(26rem,calc(100% - 1rem)); border-radius:16px;
+  }
+  #nextgen-workspace .ng-financial-menu>.ng-button { min-height:44px; }
+}
+.ng-history-add { display:flex; align-items:end; gap:.5rem; }
+.ng-history-add label { flex:1; min-width:0; }
+.ng-history-rows { display:grid; gap:.2rem; }
+.ng-history-edit { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.85fr) auto;
+  align-items:center; gap:.4rem; padding:.45rem 0; border-block-end:1px solid var(--product-line); }
+.ng-history-edit small,.ng-history-edit output { display:block; font-size:.74rem; }
+.ng-history-edit .ng-icon-action { min-width:44px; }
+.ng-history-edit input { font-size:16px; min-height:44px; }
+.ng-history-change .ng-money { white-space:normal; }
+.ng-chart-statistics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; margin:.65rem 0 0; }
+.ng-chart-statistics>div { min-width:0; padding:.55rem; border-block-start:1px solid var(--product-line); }
+.ng-chart-statistics dt,.ng-chart-statistics small { font-size:.76rem; color:var(--product-muted); }
+.ng-chart-statistics dd { margin:0; overflow-wrap:anywhere; }
+.ng-chart-statistics .ng-money { white-space:normal; }
+.ng-grant-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:.3rem .7rem;
+  padding:.7rem .75rem; border-block-end:1px solid var(--product-line); }
+.ng-grant-row small { display:block; color:var(--product-muted); }
+.ng-grant-progress,.ng-grant-actions { grid-column:1/-1; margin:0; }
+.ng-grant-progress { font-size:.8rem; color:var(--product-muted); }
+.ng-grant-actions { display:flex; justify-content:space-between; gap:.45rem; }
+@media(max-width:390px) {
+  .ng-history-edit { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto; }
+  .ng-history-edit>div:nth-of-type(2) { grid-column:2; grid-row:2; }
+  .ng-history-edit>.ng-icon-action { grid-column:3; grid-row:1; }
+  .ng-chart-statistics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.ng-budget-transfer-dialog.ng-quick-sheet[open] {
+  inset: 0;
+  margin: auto;
+  width: min(31rem,calc(100vw - 2rem));
+  height: max-content;
+  max-height: var(--ng-quick-sheet-limit,min(88dvh,54rem));
+}
+.ng-budget-transfer-dialog.ng-quick-sheet.ng-income-detailed[open] { width: min(39rem,calc(100vw - 2rem)); }
+.ng-income-modes { min-width: 0; }
+.ng-entry-form { margin-top: .65rem; }
+.ng-welcome-choice {
+  display:grid;grid-template-rows:auto 1fr auto;gap:.55rem;min-width:0;
+  padding:.85rem;border:1px solid var(--product-line);border-radius:1rem;background:var(--ui-recessed);
+}
+.ng-welcome-choice h3,.ng-welcome-choice p { margin:0; }
+.ng-welcome-choice .ng-button { justify-self:start;max-width:100%;white-space:normal;text-align:start; }
+.ng-migration-groups { display:grid;gap:.5rem;margin-block:.65rem; }
+.ng-migration-group {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.7rem;align-items:center;
+  min-height:3.2rem;padding:.45rem .65rem;border:1px solid var(--product-line);border-radius:.75rem;
+}
+.ng-migration-group small,.ng-migration-review-row small { display:block;color:var(--product-muted); }
+.ng-migration-review-row { padding:.65rem 0;border-bottom:1px solid var(--product-line); }
+.ng-history-ledger-row { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.ng-history-ledger-row > :first-child { grid-column:1 / -1; }
+.ng-history-ledger-row .ng-field { margin:0; }
+.ng-history-ledger-row input { min-width:0;width:100%; }
+.ng-history-preview { min-width:0; }
+@media (min-width: 750px) {
+  .ng-welcome-sheet:has(.ng-welcome-choice)[open] { width:min(46rem,calc(100vw - 2rem));max-width:none; }
+  .ng-welcome-paths:has(.ng-welcome-choice) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ng-history-ledger-row { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+.ng-financial-setup .ng-setup-week {
+  margin: .85rem 0 0;
+  min-inline-size: 0;
+  border: 1px solid var(--product-border);
+  border-radius: .85rem;
+  padding: .66rem .75rem .78rem;
+}
+.ng-financial-setup legend { padding-inline: .35rem; font-weight: 650; }
+.ng-setup-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:.65rem .7rem; align-items:start; }
+.ng-setup-prior,.ng-setup-field { min-width:0; display:grid; gap:.22rem; }
+.ng-setup-prior output,.ng-setup-field output,.ng-setup-baseline output { font-variant-numeric:tabular-nums; color:var(--product-muted); }
+.ng-setup-field label { margin:0; }
+.ng-setup-field output:empty { display:none; }
+.ng-setup-baseline { display:grid; gap:.25rem; }
+.ng-setup-bulk { display:flex; align-items:center; gap:.65rem; padding-block:.55rem; }
+.ng-setup-bulk small { display:block; margin-block-start:.2rem; color:var(--product-muted); }
+.ng-entry-form .ng-setup-bulk input { width:1.4rem; height:1.4rem; flex:0 0 1.4rem; }
+.ng-setup-week[data-conflict] { border-color:var(--v3-risk,#a34354); }
+.ng-setup-footer { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.55rem; }
+.ng-setup-footer .ng-button:last-child { min-width:5rem; }
+.ng-week-chart-column[data-estimated] .ng-week-chart-bar { opacity:.55; }
+@media (min-width: 850px) {
+  .ng-budget-transfer-dialog.ng-financial-setup[open] { width:min(46rem,calc(100vw - 2rem)); max-width:none; }
+  .ng-setup-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .ng-setup-field label > span,.ng-setup-prior > span { min-block-size:2.6em; }
+}
+.ng-entry-form .ng-caption { margin-block: .3rem .4rem; }
+.ng-entry-form > button[type="submit"] { margin-top: .35rem; }
+.ng-entry-options { margin-block-start:.4rem; }
+.ng-entry-options > summary { min-height:44px; }
+.ng-entry-form :is(input,select,textarea) { min-width: 0; width: 100%; }
+.ng-entry-fields,.ng-amount-entry {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: end;
+  gap: .52rem;
+}
+.ng-entry-times { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.ng-amount-entry { grid-template-columns: minmax(0,2.7fr) minmax(5.3rem,1fr); }
+.ng-amount-entry input[name="amount"] {
+  font-size: clamp(1.6rem,6vw,2.4rem);
+  line-height: 1.09;
+  font-weight: 670;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  min-height: 60px;
+}
+.ng-amount-entry select { min-height: 48px; }
+.ng-entry-rate { font-size: .78rem; margin-block: .25rem; }
+.ng-special-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: .56rem .68rem;
+  border-radius: 12px;
+  background: var(--v3-well);
+  margin-block: .45rem;
+}
+.ng-special-earnings { font-size: 1.24rem; font-weight: 670; font-variant-numeric: tabular-nums; }
+.ng-sunday-savings time { font:550 .83rem/1.5 var(--ui-font); color:var(--product-muted); }
+.ng-sunday-entry { display:flex; align-items:stretch; gap:.5rem; }
+.ng-sunday-amount {
+  display:flex; align-items:center; gap:.48rem; min-width:0; flex:1; padding-inline:.8rem;
+  border:1px solid var(--product-line); border-radius:14px; background:var(--product-well);
+}
+.ng-sunday-amount:focus-within { outline:2px solid var(--ng-metal); outline-offset:2px; }
+.ng-sunday-amount>span { font:650 .8rem var(--ui-font); color:var(--product-muted); }
+#nextgen-workspace .ng-sunday-amount input {
+  width:100%; min-width:0; min-height:54px; padding:.18rem 0;
+  border:0; border-radius:0; outline:0; background:none; box-shadow:none;
+  color:var(--product-ink); font:680 clamp(1.65rem,7vw,2.6rem)/1.15 var(--ui-font);
+  font-variant-numeric:tabular-nums; letter-spacing:-.04em;
+}
+.ng-sunday-entry .ng-button { min-width:5.6rem; }
+#nextgen-workspace .ng-sunday-amount input::placeholder { font-size:clamp(1rem,4.5vw,1.22rem); font-weight:550; letter-spacing:0; }
+.ng-sunday-form .ng-entry-error:empty { display:none; }
+.ng-sunday-change { display:flex; gap:.5rem 1rem; flex-wrap:wrap; align-items:center; justify-content:space-between; min-height:1.65rem; }
+.ng-sunday-change>span:first-child { font:650 .84rem var(--ui-font); }
+:is(.ng-sunday-change,.ng-week-chart-selected [data-sign])[data-sign=positive] .ng-money { color:#207451; }
+:is(.ng-sunday-change,.ng-week-chart-selected [data-sign])[data-sign=negative] .ng-money { color:#a63748; }
+.dark :is(.ng-sunday-change,.ng-week-chart-selected [data-sign])[data-sign=positive] .ng-money { color:#77d5ac; }
+.dark :is(.ng-sunday-change,.ng-week-chart-selected [data-sign])[data-sign=negative] .ng-money { color:#ff9fa9; }
+.ng-sunday-quick-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin-block:.55rem .8rem; }
+.ng-sunday-quick {
+  display:flex; align-items:center; gap:.5rem; width:100%; min-height:3.1rem; padding:.58rem .65rem; text-align:start;
+  color:var(--product-ink); border:1px solid var(--product-line); border-radius:15px; background:var(--product-surface);
+}
+.ng-sunday-quick:hover,.ng-sunday-quick:focus-visible { background:var(--product-well); }
+.ng-sunday-quick>svg { width:1rem; flex:none; }
+.ng-sunday-quick>span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.ng-sunday-quick>span>* { display:block; }
+.ng-sunday-quick small,.ng-sunday-quick .ng-money { font-size:.77rem; color:var(--product-muted); }
+.ng-sunday-quick .ng-money { white-space:normal; }
+.ng-sunday-range { position:relative; }
+.ng-sunday-range>summary { display:flex; gap:.4rem; align-items:center; min-height:44px; padding-inline:.55rem; cursor:pointer; }
+.ng-sunday-range>summary::-webkit-details-marker { display:none; }
+.ng-sunday-range>summary::after { content:none; }
+.ng-sunday-range>summary svg { width:.85rem; }
+.ng-sunday-range select { position:absolute; top:100%; inset-inline-end:0; min-height:44px; z-index:1; background:var(--product-surface); }
+@media(max-width:690px) {
+  .ng-weekly { gap: .48rem; }
+  .ng-week-heading { gap: .4rem; }
+  .ng-week-toolbar { flex: 1 1 100%; justify-content: space-between; }
+  .ng-week-actions:has(> .ng-week-bridge[open]) { grid-template-columns: minmax(0,1fr); }
+  .ng-week-actions > .ng-week-bridge > summary { flex-wrap: wrap; align-content: center; column-gap: .4rem; row-gap: 0; }
+  .ng-week-actions .ng-week-variance { font-size: .68rem; }
+  .ng-week-support { grid-template-columns: minmax(0,1fr); }
+  .ng-week-transaction .ng-money { font-size: .78rem; }
+  .ng-week-row-actions .ng-action-control:not(.ng-icon-action) { font-size: .7rem; padding-inline: .35rem; }
+  .ng-entry-form > button[type="submit"] { width: 100%; }
+  #nextgen-workspace:lang(zh-Hant) .ng-week-heading h2 {
+    font:680 clamp(1.18rem,5.3vw,1.55rem)/1.24 var(--ui-font); letter-spacing:0;
+  }
+}
+@media(max-width:690px), (pointer:coarse) and (max-height:650px) {
+  .ng-budget-transfer-dialog.ng-quick-sheet[open],.ng-budget-transfer-dialog.ng-quick-sheet.ng-income-detailed[open] {
+    inset:auto 0 var(--ng-viewport-bottom,0px);
+    margin:0 auto;
+    width:min(36rem,100%);
+    max-height:min(var(--ng-quick-sheet-limit,88dvh),calc(var(--ng-viewport-height,100dvh) - .35rem));
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ng-week-track i { animation: none; }
+}
+.ng-week-first { display:grid; gap:.65rem; padding-block:.75rem; }
+.ng-week-first h3 { margin:0; font-size:1.35rem; }
+.ng-week-first p,.ng-week-first .ng-actions { margin:0; }
+.ng-week-actions:has(> .ng-icon-action) { grid-template-columns:max-content max-content minmax(0,1fr); }
+@media(max-width:690px) {
+  .ng-week-actions:has(> .ng-icon-action) { grid-template-columns:1fr max-content; }
+  .ng-week-actions>.ng-week-bridge { grid-column:1 / -1; }
+}
+.ng-week-savings-chart { min-width:0; margin-block:.55rem; padding:clamp(.66rem,1.5vw,1.15rem); border-radius:22px; background:var(--v3-well); }
+.ng-week-chart-head { display:flex; align-items:center; justify-content:space-between; gap:.35rem .6rem; }
+.ng-week-chart-head h2 { margin:0 auto 0 0; }
+#nextgen-workspace:lang(zh-Hant) .ng-week-chart-head h2 { font:680 clamp(1.2rem,5vw,1.65rem)/1.2 var(--ui-font); }
+.ng-week-chart-body { position:relative; }
+.ng-week-chart-scroll { overflow-x:auto; margin-inline-start:1.25rem; scrollbar-width:thin; scrollbar-color:var(--product-control-edge) var(--product-well); overscroll-behavior-inline:contain; }
+.ng-week-chart-track { position:relative; display:flex; align-items:stretch; min-width:max-content; margin-block:.25rem .4rem; }
+.ng-week-chart-column { display:grid; grid-template-rows:1.45rem 4.75rem 1.35rem; flex:1 0 4.25rem; min-width:4rem;
+  color:inherit; border:0; padding:0 .3rem; border-radius:12px; background:none; text-align:center; align-items:center; }
+.ng-week-chart-column[aria-pressed=true] { background:var(--product-surface); }
+.ng-week-chart-column time,.ng-week-chart-amount,.ng-week-zero { font-size:.73rem; }
+.ng-week-chart-amount { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ng-week-chart-amount .ng-money { font-size:inherit; }
+.ng-week-chart-plot { height:100%; position:relative; display:flex; justify-content:center; }
+.ng-week-chart-plot::after { content:""; position:absolute; top:50%; inset-inline:-.32rem; border-top:1px solid var(--ng-rule); }
+.ng-week-chart-plot[data-sign=unknown]::after { border-top-style:dashed; }
+.ng-week-chart-plot:is([data-sign=baseline],[data-sign=zero])::before {
+  content:""; position:absolute; top:50%; translate:0 -50%; z-index:1;
+  width:.4rem; aspect-ratio:1; border-radius:50%; background:var(--product-muted);
+}
+.ng-week-chart-plot[data-sign=provisional]::before {
+  content:""; position:absolute; top:50%; translate:0 -50%; z-index:1;
+  width:.55rem; aspect-ratio:1; border:2px solid var(--product-muted); border-radius:50%; background:var(--v3-well);
+}
+.ng-week-chart-plot[data-sign=provisional]::after { border-top-style:dashed; }
+.ng-week-zero { position:absolute; top:3.825rem; translate:0 -50%; inset-inline-start:0; }
+.ng-week-chart-bar { position:absolute; width:min(55%,4rem); height:calc(var(--measure) / 2);
+  bottom:50%; transform-origin:bottom; background:#27845d; border-radius:5px 5px 0 0; }
+.ng-week-chart-plot[data-sign=negative] .ng-week-chart-bar { bottom:auto; top:50%; background:#b74959;
+  transform-origin:top; border-radius:0 0 5px 5px; }
+.dark .ng-week-chart-bar { background:#63c498; }
+.dark .ng-week-chart-plot[data-sign=negative] .ng-week-chart-bar { background:#ec8995; }
+.ng-week-chart-detail { border-top:1px solid var(--ng-rule); padding-top:.6rem; }
+.ng-week-chart-selected { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .75rem; }
+.ng-week-chart-selected .ng-button { margin-inline-start:auto; }
+.ng-week-chart-selected small,.ng-week-chart-selected strong { font-size:.8rem; }
+.ng-week-dependent li { margin-block:.3rem; }

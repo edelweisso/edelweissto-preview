@@ -46,11 +46,11 @@ html.workie-loading .brand-row button{visibility:hidden}
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Workie Staging</title>
 <!-- Local runtime dependencies. See nextgen/THIRD-PARTY.md. -->
-<script src="./nextgen/tailwind-3.4.17.js"></script>
-<script src="./nextgen/chart-4.4.9.js"></script>
-<script src="./nextgen/expense-analytics.js"></script>
-<script src="./nextgen/calendar-export.js"></script>
-<script src="./nextgen/lucide-1.8.0.js"></script>
+<script src="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/tailwind-3.4.17.js"></script>
+<script src="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/chart-4.4.9.js"></script>
+<script src="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/expense-analytics.js"></script>
+<script src="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/calendar-export.js"></script>
+<script src="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/lucide-1.8.0.js"></script>
 <!-- Tailwind Configuration -->
 <script>
         if(typeof tailwind!=='undefined')tailwind.config = {
@@ -1650,22 +1650,22 @@ details[open]>summary>.ui-chevron-down{rotate:-90deg}
 @media(prefers-reduced-motion:reduce){.work-milestone-ring{animation:none;display:none}.work-number-overlay{display:none}}
 
 </style>
-<link rel="stylesheet" href="./nextgen/editorial.css">
-<link rel="stylesheet" href="./nextgen/workspace.css">
-<link rel="stylesheet" href="./nextgen/folio.css">
-<link rel="stylesheet" href="./nextgen/presentation.css">
-<link rel="stylesheet" href="./nextgen/product.css">
-<link rel="stylesheet" href="./nextgen/p4-preview.css">
-<link rel="stylesheet" href="./nextgen/terminal-editors.css">
-<link rel="stylesheet" href="./nextgen/refinement.css">
-<link rel="stylesheet" href="./nextgen/interaction.css">
-<link rel="stylesheet" href="./nextgen/weekly-settlement.css">
-<link rel="stylesheet" href="./nextgen/identity.css">
-<link rel="stylesheet" href="./nextgen/actions.css">
-<link rel="stylesheet" href="./nextgen/ai-import.css">
-<link rel="stylesheet" href="./nextgen/fx-management.css">
-<script type="module" src="./nextgen/workspace.mjs"></script>
-<script type="module" src="./nextgen/legacy-vault.mjs"></script>
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/editorial.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/workspace.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/folio.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/presentation.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/product.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/p4-preview.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/terminal-editors.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/refinement.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/interaction.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/weekly-settlement.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/identity.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/actions.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/ai-import.css">
+<link rel="stylesheet" href="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/fx-management.css">
+<script type="module" src="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/workspace.mjs"></script>
+<script type="module" src="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/legacy-vault.mjs"></script>
 </head>
 <body class="min-h-screen selection:bg-brand/30">
 <a class="skip-content-link" href="#views-root">跳到主要內容</a>
@@ -2799,7 +2799,7 @@ details[open]>summary>.ui-chevron-down{rotate:-90deg}
     function queueWorkSeriesFill(){
         // Workie owns the normal entry point. Keep the Gen 1 source stable
         // during NextGen migration unless the user opens the legacy workspace.
-        if(document.querySelector('script[src="./nextgen/workspace.mjs"]')&&!document.body.classList.contains('ng-legacy-open'))return;
+        if(document.querySelector('script[src="./nextgen-14086bf70562b51af3536fa2e565e06d03f3bc0b/workspace.mjs"]')&&!document.body.classList.contains('ng-legacy-open'))return;
         if(!workRuntime.ready||workRuntime.filling||weekUI.gesture||budgetUI.editor)return;
         const missing=state.workTools.series.some(series=>series.active&&seriesOccurrences(series).some(o=>!series.exceptions?.[o.key]&&!state.scheduled.some(e=>e.occurrenceId===o.id)&&!state.records.some(e=>e.occurrenceId===o.id)&&seriesCandidate(series,o).income!==null&&!seriesConflict(seriesCandidate(series,o))));
         if(!missing)return;workRuntime.filling=true;workAtomic(()=>{if(budgetUI.editor||weekUI.gesture)return false;return fillWorkSeries()>0;}).finally(()=>workRuntime.filling=false);
