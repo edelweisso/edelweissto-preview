@@ -401,7 +401,7 @@ function tripList(records,model,ledger,current,tripPlanningExamples,scenario){
     const reorderId=' data-reorder-id="'+esc(row.id)+'"';
     if(!planned)return '<div'+reorderId+'>'+entry+'</div>';
     const label=esc(translate(excluded?'Excluded':'Planned',ledger.settings.language));
-    return '<div class="p4-trip-option" data-excluded="'+excluded+'"'+reorderId+'>'+entry+
+    return '<div class="p4-trip-option" data-excluded="'+excluded+'"'+(!excluded&&value.total===value.outstanding&&(!measure||measure.untimed)?' data-full-unpaid="true"':'')+reorderId+'>'+entry+
       '<button type="button" class="p4-scenario-option" data-scenario-trip="'+esc(row.id)+'" aria-pressed="'+excluded+
       '" aria-label="'+esc(translate('Exclude from funding scenario',ledger.settings.language)+' · '+row.data.description)+'">'+label+' ↻</button></div>';
   }).join('');
@@ -740,16 +740,20 @@ export function renderStageZero({view,content,header,ledger,model,tripPlanningEx
   }
   let stageEditing=false;
   const get=()=>records.find(row=>row.id===current.selection);
+  // Move the whole Trip row, including its independent scenario control.
+  // Animating only the description leaves the status button over another trip.
+  const motionRow=row=>isTrip?(row.closest('[data-reorder-id]')??row):row;
   const measureList=()=>new Map([...list.querySelectorAll('[data-record]')].filter(row=>row.getClientRects().length)
-    .map(row=>[row.dataset.record,row.getBoundingClientRect().top+window.scrollY]));
+    .map(row=>[row.dataset.record,motionRow(row).getBoundingClientRect().top+window.scrollY]));
   function animateRows(before,added){
     if(!before||!permitsMotion())return;
     for(const row of list.querySelectorAll('[data-record]')){
       if(!row.getClientRects().length)continue;
       const old=before.get(row.dataset.record);
-      const shift=old===undefined?0:old-row.getBoundingClientRect().top-window.scrollY;
-      if(Math.abs(shift)>1)move(row,'reflow',[{translate:'0 '+shift+'px'},{translate:'none'}]);
-      else if(row.dataset.record===added)move(row,'reflow',[{translate:'0 -6px',opacity:.55},{translate:'none',opacity:1}]);
+      const target=motionRow(row);
+      const shift=old===undefined?0:old-target.getBoundingClientRect().top-window.scrollY;
+      if(Math.abs(shift)>1)move(target,'reflow',[{translate:'0 '+shift+'px'},{translate:'none'}]);
+      else if(row.dataset.record===added)move(target,'reflow',[{translate:'0 -6px',opacity:.55},{translate:'none',opacity:1}]);
     }
   }
   function resumeListMotion(){
@@ -876,7 +880,7 @@ export function renderStageZero({view,content,header,ledger,model,tripPlanningEx
       (itinerary?'<section class="p4-geography" aria-label="'+t('Geographical timeline')+'"><div class="p4-map" aria-label="'+t('Travel route')+'">'+
         '<span class="p4-map-label">'+esc(record.data.destination||record.data.description)+'</span>'+
         '<div class="p4-route-controls" hidden>'+button(t('Replay route'),'replay','Play')+
-        button(t('Skip'),'skip','','','disabled')+'</div></div><div class="p4-map-caption"><span class="p4-map-legend"><span data-map-line="verified">'+t('Saved route')+'</span><span data-map-line="planned">'+t('Planned connection')+'</span></span>'+'<span class="p4-map-sources"><a aria-label="Natural Earth mapping sources" href="./nextgen-8397e1cae8decae8d6aa433d1c9974e64a360eda/p4-map/sources.html" target="_blank" rel="noopener">Map sources</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · Photon</a></span></div><div class="p4-location-resolution"></div>'+
+        button(t('Skip'),'skip','','','disabled')+'</div></div><div class="p4-map-caption"><span class="p4-map-legend"><span data-map-line="verified">'+t('Saved route')+'</span><span data-map-line="planned">'+t('Planned connection')+'</span></span>'+'<span class="p4-map-sources"><a aria-label="Natural Earth mapping sources" href="./nextgen-78d29e0fcc41906684a63dc81f70931427c1d98e/p4-map/sources.html" target="_blank" rel="noopener">Map sources</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · Photon</a></span></div><div class="p4-location-resolution"></div>'+
         '<div class="p4-timeline-slot"></div></section><div class="p4-trip-stages"><section class="p4-stage" aria-label="'+t('Selected stage')+'"></section>'+
         '<section class="p4-itinerary" aria-label="'+t('Stage-by-stage itinerary')+'"></section></div>':
         planningOverview(tripValues(ledger,model,record),example,maturity,language)+'<div class="p4-trip-stages"><section class="p4-stage"></section><section class="p4-itinerary"><header class="p4-itinerary-header"><h3>'+t('Itinerary')+'</h3>'+button(t('Add stage'),'add-stage','Plus')+'</header></section></div>')+
