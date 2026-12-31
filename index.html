@@ -5,7 +5,8 @@
 <meta charset="utf-8"/>
 <meta name="theme-color" content="#F1EFEB">
 <style>html.ng-boot :is(.view-section,#desktop-sidebar,#mobile-nav,#dynamic-island){display:none!important}html.ng-boot body{background:#F1EFEB}html.ng-boot.dark body{background:#1B1B1B}</style>
-<meta name="workie-build" content="2026.12.19-terminal.p6.3">
+<meta name="workie-build" content="2026.12.31-terminal.p6.4">
+<meta name="workie-release" content="workie-p6-workspace-v55">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://photon.komoot.io https://api.frankfurter.dev/v2/rates; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <script>
@@ -21,7 +22,7 @@
   if(root.dataset.workieReady)return;
   root.dataset.workieReady=failed?'limited':'true';root.classList.remove('workie-loading');
   const status=document.getElementById('boot-status');
-  if(status){status.hidden=!failed;if(failed)status.textContent='記錄未能完整顯示，請重新整理。原有資料沒有清除。';}
+  if(status){status.hidden=!failed;if(failed){status.replaceChildren(document.createTextNode('記錄未能完整顯示，原有資料沒有清除。 '));const recovery=document.createElement('a');recovery.href='./update.html';recovery.textContent='更新並重新開啟 Workie';status.append(recovery);}}
   requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('workie-interactive')));
  };
  window.addEventListener('error',event=>{if(event.filename&&event.filename.split('?')[0]===location.href.split('?')[0])window.finishWorkieBoot(true);});
@@ -46,11 +47,11 @@ html.workie-loading .brand-row button{visibility:hidden}
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Workie Staging</title>
 <!-- Local runtime dependencies. See nextgen/THIRD-PARTY.md. -->
-<script src="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/tailwind-3.4.17.js"></script>
-<script src="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/chart-4.4.9.js"></script>
-<script src="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/expense-analytics.js"></script>
-<script src="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/calendar-export.js"></script>
-<script src="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/lucide-1.8.0.js"></script>
+<script src="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/tailwind-3.4.17.js"></script>
+<script src="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/chart-4.4.9.js"></script>
+<script src="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/expense-analytics.js"></script>
+<script src="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/calendar-export.js"></script>
+<script src="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/lucide-1.8.0.js"></script>
 <!-- Tailwind Configuration -->
 <script>
         if(typeof tailwind!=='undefined')tailwind.config = {
@@ -1650,22 +1651,22 @@ details[open]>summary>.ui-chevron-down{rotate:-90deg}
 @media(prefers-reduced-motion:reduce){.work-milestone-ring{animation:none;display:none}.work-number-overlay{display:none}}
 
 </style>
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/editorial.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/workspace.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/folio.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/presentation.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/product.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/p4-preview.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/terminal-editors.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/refinement.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/interaction.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/weekly-settlement.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/identity.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/actions.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/ai-import.css">
-<link rel="stylesheet" href="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/fx-management.css">
-<script type="module" src="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/workspace.mjs"></script>
-<script type="module" src="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/legacy-vault.mjs"></script>
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/editorial.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/workspace.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/folio.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/presentation.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/product.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/p4-preview.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/terminal-editors.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/refinement.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/interaction.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/weekly-settlement.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/identity.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/actions.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/ai-import.css">
+<link rel="stylesheet" href="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/fx-management.css">
+<script type="module" src="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/workspace.mjs"></script>
+<script type="module" src="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/legacy-vault.mjs"></script>
 </head>
 <body class="min-h-screen selection:bg-brand/30">
 <a class="skip-content-link" href="#views-root">跳到主要內容</a>
@@ -2799,7 +2800,7 @@ details[open]>summary>.ui-chevron-down{rotate:-90deg}
     function queueWorkSeriesFill(){
         // Workie owns the normal entry point. Keep the Gen 1 source stable
         // during NextGen migration unless the user opens the legacy workspace.
-        if(document.querySelector('script[src="./nextgen-d4d12bd4b4e005f3d97f2eb8f22261426ec3944b/workspace.mjs"]')&&!document.body.classList.contains('ng-legacy-open'))return;
+        if(document.querySelector('script[src="./nextgen-ec9fb43727db65506d44a8ea8ec995e388a4497a/workspace.mjs"]')&&!document.body.classList.contains('ng-legacy-open'))return;
         if(!workRuntime.ready||workRuntime.filling||weekUI.gesture||budgetUI.editor)return;
         const missing=state.workTools.series.some(series=>series.active&&seriesOccurrences(series).some(o=>!series.exceptions?.[o.key]&&!state.scheduled.some(e=>e.occurrenceId===o.id)&&!state.records.some(e=>e.occurrenceId===o.id)&&seriesCandidate(series,o).income!==null&&!seriesConflict(seriesCandidate(series,o))));
         if(!missing)return;workRuntime.filling=true;workAtomic(()=>{if(budgetUI.editor||weekUI.gesture)return false;return fillWorkSeries()>0;}).finally(()=>workRuntime.filling=false);
