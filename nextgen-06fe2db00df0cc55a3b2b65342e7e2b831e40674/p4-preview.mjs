@@ -41,6 +41,20 @@ const state={
   Budget:{selection:'flight',filter:'all',opened:false,payments:false,notes:false},
   Trips:{selection:'poland',filter:'all',opened:false,payments:false,notes:false},
 };
+export function captureStageZero(view){
+  const current=state[view];if(!current)return null;
+  return {selection:current.selection,filter:current.filter,opened:Boolean(current.opened),listScroll:current.listScroll??0,
+    stage:stageSelection[current.selection]??null};
+}
+export function restoreStageZero(view,snapshot){
+  const current=state[view];if(!current||!snapshot)return;
+  if(typeof snapshot.selection==='string'||snapshot.selection===null)current.selection=snapshot.selection;
+  const filters=view==='Trips'?filtersTrips:filtersBudget;
+  if(Object.hasOwn(filters,snapshot.filter))current.filter=snapshot.filter;
+  current.opened=Boolean(snapshot.opened);
+  if(Number.isFinite(snapshot.listScroll)&&snapshot.listScroll>=0)current.listScroll=snapshot.listScroll;
+  if(view==='Trips'&&typeof snapshot.stage==='string'&&current.selection)stageSelection[current.selection]=snapshot.stage;
+}
 const pendingLists=new Map();
 export function retainStageZeroDetail(view){if(state[view])state[view].opened=true;}
 export function selectStageZeroStage(trip,id){selectStageZeroTrip(trip);stageSelection[trip]=id.startsWith('sample-itinerary:')?id.split(':').at(-1):id;}
@@ -862,7 +876,7 @@ export function renderStageZero({view,content,header,ledger,model,tripPlanningEx
       (itinerary?'<section class="p4-geography" aria-label="'+t('Geographical timeline')+'"><div class="p4-map" aria-label="'+t('Travel route')+'">'+
         '<span class="p4-map-label">'+esc(record.data.destination||record.data.description)+'</span>'+
         '<div class="p4-route-controls" hidden>'+button(t('Replay route'),'replay','Play')+
-        button(t('Skip'),'skip','','','disabled')+'</div></div><div class="p4-map-caption"><span class="p4-map-legend"><span data-map-line="verified">'+t('Saved route')+'</span><span data-map-line="planned">'+t('Planned connection')+'</span></span>'+'<span class="p4-map-sources"><a aria-label="Natural Earth mapping sources" href="./nextgen-8ee79b232dbb09cfd7c57605024ebeb5bc9fdb32/p4-map/sources.html" target="_blank" rel="noopener">Map sources</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · Photon</a></span></div><div class="p4-location-resolution"></div>'+
+        button(t('Skip'),'skip','','','disabled')+'</div></div><div class="p4-map-caption"><span class="p4-map-legend"><span data-map-line="verified">'+t('Saved route')+'</span><span data-map-line="planned">'+t('Planned connection')+'</span></span>'+'<span class="p4-map-sources"><a aria-label="Natural Earth mapping sources" href="./nextgen-06fe2db00df0cc55a3b2b65342e7e2b831e40674/p4-map/sources.html" target="_blank" rel="noopener">Map sources</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · Photon</a></span></div><div class="p4-location-resolution"></div>'+
         '<div class="p4-timeline-slot"></div></section><div class="p4-trip-stages"><section class="p4-stage" aria-label="'+t('Selected stage')+'"></section>'+
         '<section class="p4-itinerary" aria-label="'+t('Stage-by-stage itinerary')+'"></section></div>':
         planningOverview(tripValues(ledger,model,record),example,maturity,language)+'<div class="p4-trip-stages"><section class="p4-stage"></section><section class="p4-itinerary"><header class="p4-itinerary-header"><h3>'+t('Itinerary')+'</h3>'+button(t('Add stage'),'add-stage','Plus')+'</header></section></div>')+
