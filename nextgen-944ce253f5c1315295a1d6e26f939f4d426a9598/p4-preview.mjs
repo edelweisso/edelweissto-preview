@@ -299,7 +299,7 @@ function board(model,ledger,isTrip,empty){
   ],'Expenditure','<span>HKD</span>');
   const allocation=valuePanel([
     ['before',isTrip?'After Budget':'Before Budget',available,false],
-    ['deduct',isTrip?'Trips still to pay':'Budget still to pay',totals.outstanding===null?null:-totals.outstanding,outstandingReference],
+    ['deduct',isTrip?'Estimated total trip cost':'Estimated total cost',totals.total===null?null:-totals.total,paid.reference||outstandingReference],
     ['after',isTrip?'After Budget & Trips':'After Budget',balance,outstandingReference],
   ],'Funding position','<span>HKD</span>');
   const ratio=totals.total>0&&totals.paid!==null?Math.min(1,Math.max(0,totals.paid/totals.total)):null;
@@ -880,7 +880,7 @@ export function renderStageZero({view,content,header,ledger,model,tripPlanningEx
       (itinerary?'<section class="p4-geography" aria-label="'+t('Geographical timeline')+'"><div class="p4-map" aria-label="'+t('Travel route')+'">'+
         '<span class="p4-map-label">'+esc(record.data.destination||record.data.description)+'</span>'+
         '<div class="p4-route-controls" hidden>'+button(t('Replay route'),'replay','Play')+
-        button(t('Skip'),'skip','','','disabled')+'</div></div><div class="p4-map-caption"><span class="p4-map-legend"><span data-map-line="verified">'+t('Saved route')+'</span><span data-map-line="planned">'+t('Planned connection')+'</span></span>'+'<span class="p4-map-sources"><a aria-label="Natural Earth mapping sources" href="./nextgen-67714840f7da770d5501d36cd1cedd3db049e5fb/p4-map/sources.html" target="_blank" rel="noopener">Map sources</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · Photon</a></span></div><div class="p4-location-resolution"></div>'+
+        button(t('Skip'),'skip','','','disabled')+'</div></div><div class="p4-map-caption"><span class="p4-map-legend"><span data-map-line="verified">'+t('Saved route')+'</span><span data-map-line="planned">'+t('Planned connection')+'</span></span>'+'<span class="p4-map-sources"><a aria-label="Natural Earth mapping sources" href="./nextgen-944ce253f5c1315295a1d6e26f939f4d426a9598/p4-map/sources.html" target="_blank" rel="noopener">Map sources</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · Photon</a></span></div><div class="p4-location-resolution"></div>'+
         '<div class="p4-timeline-slot"></div></section><div class="p4-trip-stages"><section class="p4-stage" aria-label="'+t('Selected stage')+'"></section>'+
         '<section class="p4-itinerary" aria-label="'+t('Stage-by-stage itinerary')+'"></section></div>':
         planningOverview(tripValues(ledger,model,record),example,maturity,language)+'<div class="p4-trip-stages"><section class="p4-stage"></section><section class="p4-itinerary"><header class="p4-itinerary-header"><h3>'+t('Itinerary')+'</h3>'+button(t('Add stage'),'add-stage','Plus')+'</header></section></div>')+
